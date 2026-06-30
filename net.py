@@ -13,14 +13,19 @@ class NetLin(nn.Module):
     # linear network with no activation function
     def __init__(self):
         super(NetLin, self).__init__()
-        # INSERT CODE HERE
+        self.in_out = nn.Linear(28 * 28, 10)
 
     def forward(self, x):
-        return 0   # CHANGE CODE HERE
+        flat = x.view(x.size(0), -1)
+        output = self.in_out(flat)
+        return output
 
     def viz(self): # create and save images
         weights = self.in_out.weight.data
-        # INSERT CODE HERE
+        for i in range(10):
+            w = weights[i].view(28, 28)
+            w = min_max_scale(w)
+            torchvision.utils.save_image(w, 'lin{}.png'.format(i))
 
 class NetSkip(nn.Module):
     # network combining direct input-to-output weights
